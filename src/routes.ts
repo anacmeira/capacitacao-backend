@@ -19,6 +19,7 @@ import { CreateSupplierController } from "./controllers/supplier/CreatSupplierCo
 import { ListSuppliersController } from "./controllers/supplier/ListSuppliersController";
 import { EditSupplierController } from "./controllers/supplier/EditSupplierController";
 import { RemoveSupplierController } from "./controllers/supplier/RemoveSupplierController";
+import { SaleProductController } from "./controllers/sale/SaleProductController";
 
 
 
@@ -53,5 +54,8 @@ router.post("/supplier", isAutheticated, new CreateSupplierController().handle);
 router.get("/suppliers", isAutheticated, new ListSuppliersController().handle);
 router.put("/supplier/edit", isAutheticated, new EditSupplierController().handle);
 router.delete("/supplier/delete", isAutheticated, new RemoveSupplierController().handle);
+
+//Rota de venda
+router.put("/sale/product", isAutheticated, new SaleProductController().handle);
 
 export { router };
