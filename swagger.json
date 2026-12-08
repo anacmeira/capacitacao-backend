@@ -1,0 +1,76 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "API DE CONTROLE DE ESTOQUE",
+    "description": "A API tem o objetivo de facilitar o controle de estoque de uma empresa",
+    "termsOfService": "http://localhost:3333/terms",
+    "contact": {
+      "email": "cristinaanna687@gmail.com"
+    },
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/v1/user": {
+      "post": {
+        "summary": "Criar usuário",
+        "description": "Criar usuário",
+        "requestBody": {
+          "description": "Dados necessários para a criação de um novo usuário",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RequestCreatUser"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Usuário criado com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseCreatUser"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "RequestCreatUser": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          }
+        }
+      },
+      "ResponseCreatUser": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "securitySchemes": {}
+  }
+}
