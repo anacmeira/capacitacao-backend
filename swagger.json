@@ -39,7 +39,6 @@
         }
       }
     },
-
     "/v1/session":{
         "post":{
             "description": "Logar e autenticação do usuáro",
@@ -68,7 +67,6 @@
             }
         }
     },
-
     "/v1/me?user_id={user_id}":{
         "get": {
             "description": "Buscar o usuário pelo id",
@@ -101,7 +99,6 @@
             }
         }
     },
-
     "/v1/user/remove?user_id={user_id}":{
       "delete":{
         "description":"Remove o usuário",
@@ -129,7 +126,6 @@
         }
       }
     },
-
     "/v1/category":{
       "post":{
         "description":"Criar uma nova categoria",
@@ -206,7 +202,91 @@
           }
         }
       }
+    },
+    "/v1/category/all":{
+      "get":{
+        "description":"Listar todas as categorias",
+        "security":[
+          {
+            "bearerAuth":[]
+          }
+        ],
+        "responses":{
+          "200":{
+            "content":{
+              "application/json":{
+                "schema":{
+                  "$ref":"#/components/schemas/ResponseGetAllCategories"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/category/remove?category_id={category_id}":{
+      "delete":{
+        "description":"Remover uma categoria pelo ID",
+        "security":[
+          {
+            "bearerAuth":[]
+          }
+        ],
+        "parameters":[
+          {
+            "name":"category_id",
+            "in":"path",
+            "description":"ID da categoria",
+            "required":"true",
+            "format":"uuid"
+          }
+        ],
+        "responses":{
+          "200":{
+            "content":{
+              "application/json":{
+                "schema":{
+                  "$ref":"#/components/schemas/ResponseDeleteCategory"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/products": {
+      "post": {
+        "description": "Criar um novo produto",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "description": "Dados necessários para a criação de um novo produto",
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/RequestCreatProduct"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Produto criado com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseCreatProduct"
+                }
+              }
+            }
+          }
+        }
+      }
     }
+
   },
 
   "components": {
@@ -283,6 +363,90 @@
           },
           "name":{
             "type":"string"
+          }
+        }
+      },
+      "ResponseGetAllCategories":{
+        "type":"array",
+        "properties":{
+          "id":{
+            "type":"string"
+          },
+          "name":{
+            "type":"string"
+          }
+        }
+      },
+      "ResponseDeleteCategory":{
+        "type":"object",
+        "properties":{
+          "message":{
+            "type":"string"
+          }
+        }
+      },
+      "RequestCreatProduct": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "price": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "file": {
+            "type": "string",
+            "format": "binary"
+          },
+          "category_id": {
+            "type": "string"
+          },
+          "supplierId": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          }
+        }
+      },
+      "ResponseCreatProduct": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "price": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "banner": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          },
+          "created_at": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string"
+          },
+          "category_id": {
+            "type": "string"
+          },
+          "supplier_id": {
+            "type": "string"
+          },
+          "user_id": {
+            "type": "string"
           }
         }
       }
