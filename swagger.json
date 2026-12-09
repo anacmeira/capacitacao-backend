@@ -39,119 +39,27 @@
         }
       }
     },
-    "/v1/session":{
-        "post":{
-            "description": "Logar e autenticação do usuáro",
-            "requestBody":{
-                "description": "Dados necessários para o login e autenticação do usuário",
-                "content":{
-                    "application/json":{
-                        "schema":{
-                            "$ref": "#/components/schemas/RequestAuthUser"
-                        }
-                    }
-                }
-            },
-
-            "responses":{
-                "200":{
-                    "content":{
-                        "application/json":{
-                            "schema": {
-                                "$ref":"#/components/schemas/ResponseAuthUser"
-                            }
-                        }
-
-                    }
-                }
-            }
-        }
-    },
-    "/v1/me?user_id={user_id}":{
-        "get": {
-            "description": "Buscar o usuário pelo id",
-            "security" : [
-                {
-                    "bearerAuth": []
-                }
-            ],
-            
-            "parameters": [
-                {"name": "user_id",
-                "in": "path",
-                "description": "ID do usuário",
-                "required": "true",
-                "type":"string",
-                "format": "uuid"
-            }
-            ],
-
-            "responses":{
-                "200":{
-                    "content":{
-                        "application/json":{
-                            "schema":{
-                                "$ref":"#/components/schemas/ResponseCreatUser"
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    },
-    "/v1/user/remove?user_id={user_id}":{
-      "delete":{
-        "description":"Remove o usuário",
-        "parameters":[
-          {
-            "name":"user_id",
-            "in":"path",
-            "description":"ID do usuário",
-            "required":"true",
-            "type":"string",
-            "format":"uuid"
-          }
-        ],
-
-        "responses":{
-          "200":{
-            "content":{
-              "application/json":{
-                "schema":{
-                  "$ref":"#/components/schemas/ResponseDeleteUser"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/v1/category":{
-      "post":{
-        "description":"Criar uma nova categoria",
-        "security":[
-          {
-            "bearerAuth":[]
-          }
-        ],
-
-        "requestBody":{
-          "description":"Dados necessários para a criação de uma nova categoria",
-          "content":{
-            "application/json":{
-              "schema":{
-                "$ref":"#/components/schemas/RequestCreatCategory"
+    "/v1/session": {
+      "post": {
+        "description": "Logar e autenticação do usuário",
+        "requestBody": {
+          "description": "Dados necessários para o login e autenticação do usuário",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RequestAuthUser"
               }
             }
           }
         },
-
-        "responses":{
-          "200":{
-            "content":{
-              "application/json":{
-                "schema":{
-                  "$ref":"#/components/schemas/ResponseCreatCategory"
+        "responses": {
+          "200": {
+            "description": "Login realizado com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseAuthUser"
                 }
               }
             }
@@ -159,43 +67,95 @@
         }
       }
     },
-    "/v1/category/edit?category_id={category_id}":{
-      "put":{
-        "description":"Editar uma categoria",
-        "security":[
+    "/v1/me": {
+      "get": {
+        "description": "Buscar o usuário pelo id",
+        "security": [
           {
-            "bearerAuth":[]
+            "bearerAuth": []
           }
         ],
-
-        "parameters":[
+        "parameters": [
           {
-            "name":"category_id",
-            "in":"path",
-            "description":"ID da categoria",
-            "required":"true",
-            "type":"string",
-            "format":"uuid"
+            "name": "user_id",
+            "in": "query",
+            "description": "ID do usuário",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
           }
         ],
-
-        "requestBody":{
-          "description":"Dados de entrada necessários para editar uma categoria",
-          "content":{
-            "application/json":{
-              "schema":{
-                "$ref":"#/components/schemas/RequestCreatCategory"
+        "responses": {
+          "200": {
+            "description": "Dados do usuário",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseCreatUser"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/user/remove": {
+      "delete": {
+        "description": "Remove o usuário",
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "query",
+            "description": "ID do usuário",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Usuário removido com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseDeleteUser"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/category": {
+      "post": {
+        "description": "Criar uma nova categoria",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "description": "Dados necessários para a criação de uma nova categoria",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RequestCreatCategory"
               }
             }
           }
         },
-
-        "responses":{
-          "200":{
-            "content":{
-              "application/json":{
-                "schema":{
-                  "$ref":"#/components/schemas/ResponseCreatCategory"
+        "responses": {
+          "200": {
+            "description": "Categoria criada com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseCreatCategory"
                 }
               }
             }
@@ -203,20 +163,44 @@
         }
       }
     },
-    "/v1/category/all":{
-      "get":{
-        "description":"Listar todas as categorias",
-        "security":[
+    "/v1/category/edit": {
+      "put": {
+        "description": "Editar uma categoria",
+        "security": [
           {
-            "bearerAuth":[]
+            "bearerAuth": []
           }
         ],
-        "responses":{
-          "200":{
-            "content":{
-              "application/json":{
-                "schema":{
-                  "$ref":"#/components/schemas/ResponseGetAllCategories"
+        "parameters": [
+          {
+            "name": "category_id",
+            "in": "query",
+            "description": "ID da categoria",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Dados de entrada necessários para editar uma categoria",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RequestCreatCategory"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Categoria editada com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseCreatCategory"
                 }
               }
             }
@@ -224,29 +208,55 @@
         }
       }
     },
-    "/v1/category/remove?category_id={category_id}":{
-      "delete":{
-        "description":"Remover uma categoria pelo ID",
-        "security":[
+    "/v1/category/all": {
+      "get": {
+        "description": "Listar todas as categorias",
+        "security": [
           {
-            "bearerAuth":[]
+            "bearerAuth": []
           }
         ],
-        "parameters":[
+        "responses": {
+          "200": {
+            "description": "Lista de categorias",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseGetAllCategories"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/category/remove": {
+      "delete": {
+        "description": "Remover uma categoria pelo ID",
+        "security": [
           {
-            "name":"category_id",
-            "in":"path",
-            "description":"ID da categoria",
-            "required":"true",
-            "format":"uuid"
+            "bearerAuth": []
           }
         ],
-        "responses":{
-          "200":{
-            "content":{
-              "application/json":{
-                "schema":{
-                  "$ref":"#/components/schemas/ResponseDeleteCategory"
+        "parameters": [
+          {
+            "name": "category_id",
+            "in": "query",
+            "description": "ID da categoria",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Categoria removida com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseDeleteCategory"
                 }
               }
             }
@@ -264,6 +274,7 @@
         ],
         "requestBody": {
           "description": "Dados necessários para a criação de um novo produto",
+          "required": true,
           "content": {
             "multipart/form-data": {
               "schema": {
@@ -286,30 +297,32 @@
         }
       }
     },
-    "/v1/products/edit":{
-      "put":{
-        "description":"Editar produto pelo ID",
-        "security":[
+    "/v1/products/edit": {
+      "put": {
+        "description": "Editar produto pelo ID",
+        "security": [
           {
-            "bearerAuth":[]
+            "bearerAuth": []
           }
         ],
-        "requestBody":{
-          "description":"Dados necessários para editar um produto",
-          "content":{
-            "multipart/form-data":{
-              "schema":{
-                "$ref":"#/components/schemas/RequestEditProduct"
+        "requestBody": {
+          "description": "Dados necessários para editar um produto",
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/RequestEditProduct"
               }
             }
           }
         },
-        "responses":{
-          "200":{
-            "content":{
-              "application/json":{
-                "schema":{
-                  "$ref":"#/components/schemas/ResponseDeleteUser"
+        "responses": {
+          "200": {
+            "description": "Produto editado com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseCreatProduct"
                 }
               }
             }
@@ -327,6 +340,7 @@
         ],
         "responses": {
           "200": {
+            "description": "Lista de produtos",
             "content": {
               "application/json": {
                 "schema": {
@@ -360,6 +374,7 @@
         ],
         "responses": {
           "200": {
+            "description": "Dados do produto e fornecedor",
             "content": {
               "application/json": {
                 "schema": {
@@ -371,7 +386,7 @@
         }
       }
     },
-    "/v1/products/remove?product_id={product_id}": {
+    "/v1/products/remove": {
       "delete": {
         "description": "Remover um produto pelo ID",
         "security": [
@@ -382,15 +397,18 @@
         "parameters": [
           {
             "name": "product_id",
-            "in": "path",
+            "in": "query",
             "description": "ID do produto",
-            "required": "true",
-            "type": "string",
-            "format": "uuid"
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
           }
         ],
         "responses": {
           "200": {
+            "description": "Produto removido com sucesso",
             "content": {
               "application/json": {
                 "schema": {
@@ -402,7 +420,7 @@
         }
       }
     },
-    "/v1/sale/product?product_id={product_id}": {
+    "/v1/sale/product": {
       "put": {
         "description": "Efetuar a venda de um produto e abater do estoque",
         "security": [
@@ -413,15 +431,18 @@
         "parameters": [
           {
             "name": "product_id",
-            "in": "path",
+            "in": "query",
             "description": "ID do produto",
-            "required": "true",
-            "type": "string",
-            "format": "uuid"
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
           }
         ],
         "requestBody": {
           "description": "Quantidade vendida do produto",
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -432,6 +453,7 @@
         },
         "responses": {
           "200": {
+            "description": "Venda realizada com sucesso",
             "content": {
               "application/json": {
                 "schema": {
@@ -442,9 +464,138 @@
           }
         }
       }
+    },
+    "/v1/suppliers": {
+      "post": {
+        "description": "Criar um novo fornecedor",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "description": "Dados necessários para a criação de um novo fornecedor",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RequestCreatSupplier"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Fornecedor criado com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseCreatSupplier"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "description": "Listar todos os fornecedores",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de fornecedores",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseGetAllSuppliers"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/suppliers/{id}": {
+      "put": {
+        "description": "Editar um fornecedor pelo ID",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID do fornecedor",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Dados necessários para editar um fornecedor",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RequestCreatSupplier"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Fornecedor editado com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseCreatSupplier"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "description": "Remover um fornecedor pelo ID",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID do fornecedor",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Fornecedor removido com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseCreatSupplier"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
-
   "components": {
     "schemas": {
       "RequestCreatUser": {
@@ -475,69 +626,67 @@
           }
         }
       },
-      "RequestAuthUser":{
-        "type":"object",
-        "properties":{
-            "email":{
-                "type":"string"
-            }
-        }
-      },
-      "ResponseAuthUser":{
-        "type":"object",
-        "properties":{
-            "id":{
-                "type":"string"
-            },
-            "name":{
-                "type":"string"
-            },
-            "email":{
-                "type": "string"
-            },
-            "token": {
-                "type":"string"
-            }
-        }
-      },
-      "ResponseDeleteUser":{
-        "type":"object"
-      },
-      "RequestCreatCategory":{
-        "type":"object",
-        "properties":{
-          "name":{
-            "type":"string"
-          }
-        }
-      },
-      "ResponseCreatCategory":{
-        "type":"object",
-        "properties":{
-          "id":{
-            "type":"string"
+      "RequestAuthUser": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
           },
-          "name":{
-            "type":"string"
+          "password": {
+            "type": "string"
           }
         }
       },
-      "ResponseGetAllCategories":{
-        "type":"array",
-        "properties":{
-          "id":{
-            "type":"string"
+      "ResponseAuthUser": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
           },
-          "name":{
-            "type":"string"
+          "name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "token": {
+            "type": "string"
           }
         }
       },
-      "ResponseDeleteCategory":{
-        "type":"object",
-        "properties":{
-          "message":{
-            "type":"string"
+      "ResponseDeleteUser": {
+        "type": "object"
+      },
+      "RequestCreatCategory": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "ResponseCreatCategory": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "ResponseGetAllCategories": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/ResponseCreatCategory"
+        }
+      },
+      "ResponseDeleteCategory": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
           }
         }
       },
@@ -709,14 +858,42 @@
             "type": "number"
           }
         }
+      },
+      "RequestCreatSupplier": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "ResponseCreatSupplier": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "user_id": {
+            "type": "string"
+          }
+        }
+      },
+      "ResponseGetAllSuppliers": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/ResponseCreatSupplier"
+        }
       }
     },
     "securitySchemes": {
-      "bearerAuth":{
-        "description":"Autenticação usando Json Web Token",
-        "type":"http",
+      "bearerAuth": {
+        "description": "Autenticação usando Json Web Token",
+        "type": "http",
         "scheme": "bearer",
-        "bearerFormar":"JWT"
+        "bearerFormat": "JWT"
       }
     }
   }
