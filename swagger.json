@@ -264,7 +264,7 @@
         }
       }
     },
-    "/v1/products": {
+    "/v1/product": {
       "post": {
         "description": "Criar um novo produto",
         "security": [
@@ -295,9 +295,41 @@
             }
           }
         }
+      },
+      "get": {
+        "description": "Listar produtos por categoria",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "category_id",
+            "in": "query",
+            "description": "ID da categoria",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de produtos da categoria",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseGetAllProducts"
+                }
+              }
+            }
+          }
+        }
       }
     },
-    "/v1/products/edit": {
+    "/v1/product/edit": {
       "put": {
         "description": "Editar produto pelo ID",
         "security": [
@@ -330,7 +362,7 @@
         }
       }
     },
-    "/v1/products/all": {
+    "/v1/products": {
       "get": {
         "description": "Listar todos os produtos",
         "security": [
@@ -352,41 +384,7 @@
         }
       }
     },
-    "/v1/products/{id}": {
-      "get": {
-        "description": "Buscar um produto pelo ID com os dados do fornecedor associado",
-        "security": [
-          {
-            "bearerAuth": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "description": "ID do produto",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Dados do produto e fornecedor",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ResponseProductById"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/v1/products/remove": {
+    "/v1/product/delete": {
       "delete": {
         "description": "Remover um produto pelo ID",
         "security": [
@@ -465,7 +463,7 @@
         }
       }
     },
-    "/v1/suppliers": {
+    "/v1/supplier": {
       "post": {
         "description": "Criar um novo fornecedor",
         "security": [
@@ -496,7 +494,9 @@
             }
           }
         }
-      },
+      }
+    },
+    "/v1/suppliers": {
       "get": {
         "description": "Listar todos os fornecedores",
         "security": [
@@ -518,7 +518,7 @@
         }
       }
     },
-    "/v1/suppliers/{id}": {
+    "/v1/supplier/edit": {
       "put": {
         "description": "Editar um fornecedor pelo ID",
         "security": [
@@ -528,8 +528,8 @@
         ],
         "parameters": [
           {
-            "name": "id",
-            "in": "path",
+            "name": "supplier_id",
+            "in": "query",
             "description": "ID do fornecedor",
             "required": true,
             "schema": {
@@ -561,7 +561,9 @@
             }
           }
         }
-      },
+      }
+    },
+    "/v1/supplier/delete": {
       "delete": {
         "description": "Remover um fornecedor pelo ID",
         "security": [
@@ -571,8 +573,8 @@
         ],
         "parameters": [
           {
-            "name": "id",
-            "in": "path",
+            "name": "supplier_id",
+            "in": "query",
             "description": "ID do fornecedor",
             "required": true,
             "schema": {
@@ -783,58 +785,6 @@
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/ResponseCreatProduct"
-        }
-      },
-      "ResponseProductById": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "price": {
-            "type": "string"
-          },
-          "description": {
-            "type": "string"
-          },
-          "banner": {
-            "type": "string"
-          },
-          "amount": {
-            "type": "number"
-          },
-          "created_at": {
-            "type": "string"
-          },
-          "updated_at": {
-            "type": "string"
-          },
-          "category_id": {
-            "type": "string"
-          },
-          "supplier_id": {
-            "type": "string"
-          },
-          "user_id": {
-            "type": "string"
-          },
-          "supplier": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string"
-              },
-              "name": {
-                "type": "string"
-              },
-              "user_id": {
-                "type": "string"
-              }
-            }
-          }
         }
       },
       "RequestSaleProduct": {
